@@ -1,0 +1,1021 @@
+openapi: 3.1.0
+info:
+  title: Apologist Agent API
+  version: 1.0.0
+  description: API for the Apologist Agent platform providing chat completions, corpus search, evaluations, and CTAs
+  contact:
+    name: API Support
+
+servers:
+  - url: https://{domain}/api/v1
+    description: Production server
+    variables:
+      domain:
+        default: your-agent-domain.com
+        description: Your agent's domain
+
+security:
+  - ApiKeyHeader: []
+  - BearerAuth: []
+  - ApiKeyQuery: []
+
+components:
+  securitySchemes:
+    ApiKeyHeader:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: API key for authentication
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Bearer token authentication
+    ApiKeyQuery:
+      type: apiKey
+      in: query
+      name: api_key
+      description: API key as query parameter
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        errors:
+          type: array
+          items:
+            type: string
+      required:
+        - success
+        - errors
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+      required:
+        - success
+        - message
+
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [system, user, assistant]
+        content:
+          type: string
+
+    ChatCompletionRequest:
+      type: object
+      properties:
+        audio:
+          type: object
+          nullable: true
+        frequency_penalty:
+          type: number
+          nullable: true
+        logit_bias:
+          type: object
+          nullable: true
+        logprobs:
+          type: object
+          nullable: true
+        max_completion_tokens:
+          type: integer
+          nullable: true
+        max_tokens:
+          type: integer
+          nullable: true
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatMessage'
+          nullable: true
+        metadata:
+          type: object
+          nullable: true
+          properties:
+            anonymous:
+              type: boolean
+              nullable: true
+            conversation:
+              type: string
+              nullable: true
+              minLength: 1
+              maxLength: 100
+            language:
+              type: string
+              nullable: true
+              minLength: 2
+              maxLength: 10
+            max_memories:
+              type: integer
+              nullable: true
+            parent_url:
+              type: string
+              nullable: true
+            parent_host:
+              type: string
+              nullable: true
+            session:
+              type: string
+              nullable: true
+              minLength: 1
+              maxLength: 100
+            device:
+              type: string
+              nullable: true
+              minLength: 1
+              maxLength: 100
+            shared_prompt:
+              type: integer
+              nullable: true
+            translation:
+              type: string
+              nullable: true
+              minLength: 3
+              maxLength: 4
+        modalities:
+          type: array
+          nullable: true
+        model:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+        n:
+          type: integer
+          nullable: true
+        parallel_tool_calls:
+          type: boolean
+          nullable: true
+        prediction:
+          type: object
+          nullable: true
+        presence_penalty:
+          type: number
+          nullable: true
+        prompt:
+          type: string
+          nullable: true
+          minLength: 2
+          maxLength: 100000
+        reasoning_effort:
+          type: string
+          nullable: true
+          enum: [low, medium, high]
+        verbosity:
+          type: string
+          nullable: true
+          enum: [minimal, low, medium, high]
+        response_format:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              nullable: true
+              enum: [text, html, json, raw, json_schema]
+            json_schema:
+              type: object
+              nullable: true
+              description: >-
+                Required when type is json_schema. Supplies the JSON Schema the
+                structured output must conform to. Structured outputs are
+                non-streaming.
+              properties:
+                name:
+                  type: string
+                  nullable: true
+                  minLength: 1
+                  maxLength: 64
+                description:
+                  type: string
+                  nullable: true
+                  maxLength: 1000
+                schema:
+                  type: object
+                  nullable: true
+                strict:
+                  type: boolean
+                  nullable: true
+        seed:
+          type: integer
+          nullable: true
+        service_tier:
+          type: string
+          nullable: true
+        stop:
+          type: string
+          nullable: true
+        store:
+          type: boolean
+          nullable: true
+        stream:
+          type: boolean
+          nullable: false
+        stream_options:
+          type: object
+          nullable: true
+        temperature:
+          type: number
+          nullable: true
+        top_p:
+          type: number
+          nullable: true
+        tools:
+          type: array
+          nullable: true
+        tool_choice:
+          type: object
+          nullable: true
+        user:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+      oneOf:
+        - required: [prompt]
+        - required: [messages]
+
+    ChatCompletionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        object:
+          type: string
+          example: chat.completion
+        created:
+          type: integer
+        model:
+          type: string
+        choices:
+          type: array
+          items:
+            type: object
+            properties:
+              index:
+                type: integer
+              message:
+                $ref: '#/components/schemas/ChatMessage'
+              logprobs:
+                type: object
+                nullable: true
+              finish_reason:
+                type: string
+        usage:
+          type: object
+          properties:
+            prompt_tokens:
+              type: integer
+            completion_tokens:
+              type: integer
+            total_tokens:
+              type: integer
+        cached:
+          type: boolean
+
+    CorpusSearchRequest:
+      type: object
+      properties:
+        query:
+          type: string
+        prompt_id:
+          type: string
+          nullable: true
+        limit:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 100
+        filters:
+          type: object
+          nullable: true
+          properties:
+            model:
+              type: string
+              nullable: true
+            ids:
+              type: array
+              nullable: true
+              items:
+                type: integer
+            types:
+              type: array
+              nullable: true
+              items:
+                type: string
+            languages:
+              type: array
+              nullable: true
+              items:
+                type: string
+            collection_ids:
+              type: array
+              nullable: true
+              items:
+                type: integer
+            contributor_ids:
+              type: array
+              nullable: true
+              items:
+                type: integer
+            category_ids:
+              type: array
+              nullable: true
+              items:
+                type: integer
+            classification_ids:
+              type: array
+              nullable: true
+              items:
+                type: integer
+      required:
+        - query
+
+    EvaluatorRequest:
+      type: object
+      properties:
+        frequency_penalty:
+          type: number
+          nullable: true
+        confidence_threshold:
+          type: number
+          nullable: true
+        content:
+          oneOf:
+            - type: string
+              minLength: 2
+              maxLength: 100000
+            - type: array
+        model:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+        presence_penalty:
+          type: number
+          nullable: true
+        reasoning_effort:
+          type: string
+          nullable: true
+          enum: [low, medium, high]
+        verbosity:
+          type: string
+          nullable: true
+          enum: [minimal, low, medium, high]
+        temperature:
+          type: number
+          nullable: true
+        top_p:
+          type: number
+          nullable: true
+      required:
+        - content
+
+    CtaMatchRequest:
+      type: object
+      properties:
+        conversation:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+        client:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 11
+        device:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+        language:
+          type: string
+          nullable: true
+          minLength: 2
+          maxLength: 10
+        limit:
+          type: integer
+          nullable: true
+        messages:
+          type: array
+          nullable: true
+        session:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+        user:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+      oneOf:
+        - required: [conversation]
+        - required: [device]
+        - required: [messages]
+        - required: [session]
+        - required: [user]
+
+    LikeRequest:
+      type: object
+      properties:
+        liked:
+          type: boolean
+      required:
+        - liked
+
+    FlagRequest:
+      type: object
+      properties:
+        flagged:
+          type: boolean
+      required:
+        - flagged
+
+    FeedbackRequest:
+      type: object
+      properties:
+        feedback:
+          type: string
+          minLength: 1
+      required:
+        - feedback
+
+    ShareRequest:
+      type: object
+      properties:
+        conversation_id:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+        session_id:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+        user_id:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+
+    ImpressionRequest:
+      type: object
+      properties:
+        prompt_id:
+          type: string
+        user_id:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+      required:
+        - prompt_id
+
+    ViewRequest:
+      type: object
+      properties:
+        prompt_id:
+          type: string
+        user_id:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+      required:
+        - prompt_id
+
+    ReferralRequest:
+      type: object
+      properties:
+        prompt_id:
+          type: string
+        user_id:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 100
+      required:
+        - prompt_id
+
+    CtaClickRequest:
+      type: object
+      properties:
+        prompt_id:
+          type: string
+      required:
+        - prompt_id
+
+paths:
+  /chat/completions:
+    post:
+      summary: Create a chat completion
+      description: Creates a chat completion using the agent's configured model. Supports both streaming and non-streaming responses.
+      operationId: createChatCompletion
+      tags:
+        - Chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatCompletionRequest'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatCompletionResponse'
+            text/plain:
+              schema:
+                type: string
+            text/html:
+              schema:
+                type: string
+            text/event-stream:
+              schema:
+                type: string
+                description: Server-sent events stream for streaming responses
+        '403':
+          description: Forbidden - Invalid or missing API key
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: '403: Forbidden'
+        '422':
+          description: Unprocessable Entity - Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable - Agent not found or inactive
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: '503: Service Unavailable'
+
+  /chat/completions/{id}/like:
+    post:
+      summary: Like or unlike a chat completion
+      description: Updates the like status of a specific chat completion
+      operationId: likeCompletion
+      tags:
+        - Chat
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the chat completion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LikeRequest'
+      responses:
+        '200':
+          description: Like successfully logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+  /chat/completions/{id}/flag:
+    post:
+      summary: Flag or unflag a chat completion
+      description: Updates the flagged status of a specific chat completion
+      operationId: flagCompletion
+      tags:
+        - Chat
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the chat completion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FlagRequest'
+      responses:
+        '200':
+          description: Response successfully flagged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+  /chat/completions/{id}/feedback:
+    post:
+      summary: Submit feedback for a chat completion
+      description: Adds user feedback to a specific chat completion
+      operationId: feedbackCompletion
+      tags:
+        - Chat
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the chat completion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackRequest'
+      responses:
+        '200':
+          description: Feedback successfully logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+  /chat/completions/{id}/share:
+    post:
+      summary: Share a chat completion
+      description: Creates a share record for a specific chat completion
+      operationId: shareCompletion
+      tags:
+        - Chat
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the chat completion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShareRequest'
+      responses:
+        '200':
+          description: Share successfully logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+  /corpus/search:
+    post:
+      summary: Search the corpus
+      description: Performs a semantic search across the agent's corpus of knowledge
+      operationId: searchCorpus
+      tags:
+        - Corpus
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CorpusSearchRequest'
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+  /corpus/{model}/{id}/view:
+    post:
+      summary: Log a corpus item view
+      description: Records that a user viewed a specific corpus item
+      operationId: logCorpusView
+      tags:
+        - Corpus
+      parameters:
+        - name: model
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The model type (e.g., 'source')
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the corpus item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViewRequest'
+      responses:
+        '200':
+          description: View successfully logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+  /corpus/{model}/{id}/impression:
+    post:
+      summary: Log a corpus item impression
+      description: Records that a corpus item was shown to a user
+      operationId: logCorpusImpression
+      tags:
+        - Corpus
+      parameters:
+        - name: model
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The model type (e.g., 'source')
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the corpus item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImpressionRequest'
+      responses:
+        '200':
+          description: Impression successfully logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+  /corpus/{model}/{id}/referral:
+    post:
+      summary: Log a corpus item referral
+      description: Records that a user was referred to a corpus item
+      operationId: logCorpusReferral
+      tags:
+        - Corpus
+      parameters:
+        - name: model
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The model type (e.g., 'source')
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the corpus item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReferralRequest'
+      responses:
+        '200':
+          description: Referral successfully logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+  /evaluators/{id}/evaluations:
+    post:
+      summary: Evaluate content using an evaluator
+      description: Runs an evaluation on the provided content using the specified evaluator
+      operationId: evaluateContent
+      tags:
+        - Evaluators
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID or key of the evaluator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluatorRequest'
+      responses:
+        '200':
+          description: Evaluation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: object
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+        '503':
+          description: Service Unavailable - Evaluator not found
+
+  /ctas/match:
+    post:
+      summary: Match CTAs (Call-to-Actions)
+      description: Finds matching CTAs based on conversation context, user, session, device, or messages
+      operationId: matchCtas
+      tags:
+        - CTAs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CtaMatchRequest'
+      responses:
+        '200':
+          description: Matched CTAs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ctas:
+                    type: array
+                    items:
+                      type: object
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+        '503':
+          description: Service Unavailable
+
+  /ctas/{id}/click:
+    post:
+      summary: Log a CTA click
+      description: Records that a user clicked on a specific CTA
+      operationId: logCtaClick
+      tags:
+        - CTAs
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the CTA
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CtaClickRequest'
+      responses:
+        '200':
+          description: Click successfully logged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '403':
+          description: Forbidden
+        '422':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service Unavailable
+
+tags:
+  - name: Chat
+    description: Chat completion endpoints for conversational AI
+  - name: Corpus
+    description: Corpus search and analytics endpoints
+  - name: Evaluators
+    description: Content evaluation endpoints
+  - name: CTAs
+    description: Call-to-Action matching and analytics endpoints
+
