@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "luma",
   "name": "Apologist AI",
   "colors": {
     "primary": "#7137FF",
@@ -12,45 +12,74 @@
       "light": "#FFFFFF",
       "dark": "#111827"
     },
-    "image": "https://apologist.ai/assets/images/background-md-dark.png"
+    "image": {
+      "light": "/background/light.png",
+      "dark": "/background/dark.png"
+    }
+  },
+  "appearance": {
+    "default": "dark"
   },
   "favicon": "/favicon.png",
+  "icons": {
+    "library": "lucide"
+  },
   "navigation": {
-    "products": [
+    "tabs": [
       {
-        "product": "Apologist Ignite",
-        "icon": "flame",
+        "tab": "Console",
+        "icon": "book-open",
         "groups": [
           {
-            "group": "Getting Started",
+            "group": "Get Started",
+            "icon": "rocket",
             "pages": [
-              "ignite/index",
-              "ignite/getting-started"
+              "console/index",
+              "console/quickstart"
+            ]
+          },
+          {
+            "group": "Customize",
+            "icon": "paint-bucket",
+            "pages": [
+              "console/configuring-languages",
+              "console/configuring-bible-translations",
+              "console/customizing-behavior-through-instructions",
+              "console/curating-sources"
             ]
           }
         ]
       },
       {
-        "product": "Apologist Fusion",
-        "icon": "sparkles",
-        "tabs": [
+        "tab": "Agent API",
+        "icon": "code",
+        "groups": [
           {
-            "tab": "Documentation",
-            "icon": "book-open",
-            "groups": [
-              {
-                "group": "Getting Started",
-                "pages": [
-                  "fusion/index",
-                  "fusion/getting-started"
-                ]
-              }
+            "group": "Guides",
+            "pages": [
+              "agent-api/index",
+              "agent-api/getting-started"
             ]
           },
           {
-            "tab": "API Reference",
-            "icon": "code",
-            "openapi": "openapi.yaml"
+            "group": "API Reference",
+            "openapi": "agent-api.openapi.yaml"
+          }
+        ]
+      },
+      {
+        "tab": "Content API",
+        "icon": "database",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "content-api/index"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "openapi": "content-api.openapi.yaml"
           }
         ]
       }
@@ -62,12 +91,12 @@
     "dark": "/logo/dark.svg"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ]
+    "links": [],
+    "primary": {
+      "type": "button",
+      "label": "Console Login",
+      "href": "https://id.apologist.com"
+    }
   },
   "contextual": {
     "options": [
@@ -83,9 +112,11 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "facebook": "https://www.facebook.com/apologistproject/",
+      "instagram": "https://www.instagram.com/apologist_project/",
+      "linkedin": "https://www.linkedin.com/company/apologist-project",
+      "x": "https://x.com/apologist_prjct",
+      "youtube": "https://www.youtube.com/@ApologistProject"
     }
   }
 }

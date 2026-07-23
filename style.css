@@ -1,0 +1,7 @@
+/* Luma theme: the background-image spans (fixed, inset-0) paint above static
+   page content, hiding the sidebar links, pagination cards, and footer.
+   Push them behind everything; the page still shows them because the
+   surrounding containers have transparent backgrounds. */
+#body-content > span[style*="background-image"] {
+  z-index: -1;
+}
