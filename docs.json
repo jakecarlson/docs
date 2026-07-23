@@ -16,41 +16,54 @@
   },
   "favicon": "/favicon.png",
   "navigation": {
-    "products": [
+    "tabs": [
       {
-        "product": "Apologist Ignite",
-        "icon": "flame",
+        "tab": "Console User Guide",
+        "icon": "monitor",
         "groups": [
           {
-            "group": "Getting Started",
+            "group": "August 1 Guide Path",
             "pages": [
-              "ignite/index",
-              "ignite/getting-started"
+              "console/index",
+              "console/getting-started",
+              "console/configuring-languages",
+              "console/configuring-bible-translations",
+              "console/customizing-behavior-through-instructions",
+              "console/curating-sources"
             ]
           }
         ]
       },
       {
-        "product": "Apologist Fusion",
-        "icon": "sparkles",
-        "tabs": [
+        "tab": "Agent API",
+        "icon": "code",
+        "groups": [
           {
-            "tab": "Documentation",
-            "icon": "book-open",
-            "groups": [
-              {
-                "group": "Getting Started",
-                "pages": [
-                  "fusion/index",
-                  "fusion/getting-started"
-                ]
-              }
+            "group": "Guides",
+            "pages": [
+              "agent-api/index",
+              "agent-api/getting-started"
             ]
           },
           {
-            "tab": "API Reference",
-            "icon": "code",
-            "openapi": "openapi.yaml"
+            "group": "API Reference",
+            "openapi": "agent-api.openapi.yaml"
+          }
+        ]
+      },
+      {
+        "tab": "Content API",
+        "icon": "database",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "content-api/index"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "openapi": "content-api.openapi.yaml"
           }
         ]
       }

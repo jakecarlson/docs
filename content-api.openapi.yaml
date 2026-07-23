@@ -1,0 +1,194 @@
+openapi: 3.1.0
+info:
+  title: Apologist AI Content API
+  version: 0.1.0-preview
+  description: "Preview only: this Content API reference uses placeholder endpoints and synthetic examples. It does not document the current production API."
+  contact:
+    name: API Support
+servers:
+  - url: https://api.apologist.ai/content/v1
+    description: Preview server placeholder
+security:
+  - BearerAuth: []
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Bearer token authentication.
+  schemas:
+    Source:
+      type: object
+      properties:
+        id:
+          type: string
+          example: src_demo_123
+        title:
+          type: string
+          example: Example Study Notes
+        type:
+          type: string
+          enum: [article, book, website, video, audio, document]
+          example: article
+        status:
+          type: string
+          enum: [draft, processing, indexed, disabled]
+          example: indexed
+        citationUrl:
+          type: string
+          format: uri
+          example: https://example.org/study-notes
+      required:
+        - id
+        - title
+        - type
+        - status
+    Collection:
+      type: object
+      properties:
+        id:
+          type: string
+          example: col_demo_123
+        name:
+          type: string
+          example: Apologetics Basics
+        sourceCount:
+          type: integer
+          example: 12
+      required:
+        - id
+        - name
+        - sourceCount
+    Contributor:
+      type: object
+      properties:
+        id:
+          type: string
+          example: con_demo_123
+        name:
+          type: string
+          example: Example Contributor
+        role:
+          type: string
+          example: Author
+      required:
+        - id
+        - name
+    IndexingStatus:
+      type: object
+      properties:
+        sourceId:
+          type: string
+          example: src_demo_123
+        status:
+          type: string
+          enum: [queued, processing, indexed, failed]
+          example: indexed
+        updatedAt:
+          type: string
+          format: date-time
+          example: 2026-08-01T15:00:00Z
+      required:
+        - sourceId
+        - status
+        - updatedAt
+paths:
+  /sources:
+    get:
+      operationId: listSources
+      summary: List sources
+      description: Returns placeholder source records for the Content API preview.
+      tags:
+        - Sources
+      responses:
+        "200":
+          description: Source list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Source"
+  /sources/{sourceId}:
+    get:
+      operationId: getSource
+      summary: Get a source
+      description: Returns a placeholder source record for the Content API preview.
+      tags:
+        - Sources
+      parameters:
+        - name: sourceId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: src_demo_123
+      responses:
+        "200":
+          description: Source details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Source"
+  /collections:
+    get:
+      operationId: listCollections
+      summary: List collections
+      description: Returns placeholder collection records for the Content API preview.
+      tags:
+        - Collections
+      responses:
+        "200":
+          description: Collection list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Collection"
+  /contributors:
+    get:
+      operationId: listContributors
+      summary: List contributors
+      description: Returns placeholder contributor records for the Content API preview.
+      tags:
+        - Contributors
+      responses:
+        "200":
+          description: Contributor list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Contributor"
+  /indexing/status/{sourceId}:
+    get:
+      operationId: getIndexingStatus
+      summary: Get indexing status
+      description: Returns placeholder indexing status for the Content API preview.
+      tags:
+        - Indexing
+      parameters:
+        - name: sourceId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: src_demo_123
+      responses:
+        "200":
+          description: Indexing status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IndexingStatus"
