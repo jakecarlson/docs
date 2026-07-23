@@ -1,0 +1,6 @@
+/* Luma theme: the background image span (fixed inset-0) is painted after the
+   sidebar in DOM order, so with both at z-index auto the opaque image covers
+   the sidebar links. Lift the sidebar above it. */
+#sidebar-content {
+  z-index: 10;
+}
