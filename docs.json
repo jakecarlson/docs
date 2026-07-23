@@ -21,17 +21,27 @@
     "default": "dark"
   },
   "favicon": "/favicon.png",
+  "icons": {
+    "library": "lucide"
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Console User Guide",
+        "tab": "Console",
         "icon": "book-open",
         "groups": [
           {
-            "group": "Getting Started",
+            "group": "Get Started",
+            "icon": "rocket",
             "pages": [
               "console/index",
-              "console/getting-started",
+              "console/quickstart"
+            ]
+          },
+          {
+            "group": "Customize",
+            "icon": "paint-bucket",
+            "pages": [
               "console/configuring-languages",
               "console/configuring-bible-translations",
               "console/customizing-behavior-through-instructions",
@@ -84,7 +94,7 @@
     "links": [],
     "primary": {
       "type": "button",
-      "label": "Console",
+      "label": "Console Login",
       "href": "https://id.apologist.com"
     }
   },
