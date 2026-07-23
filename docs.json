@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "luma",
   "name": "Apologist AI",
   "colors": {
     "primary": "#7137FF",
@@ -12,17 +12,23 @@
       "light": "#FFFFFF",
       "dark": "#111827"
     },
-    "image": "https://apologist.ai/assets/images/background-md-dark.png"
+    "image": {
+      "light": "/background/light.png",
+      "dark": "/background/dark.png"
+    }
+  },
+  "appearance": {
+    "default": "dark"
   },
   "favicon": "/favicon.png",
   "navigation": {
     "tabs": [
       {
         "tab": "Console User Guide",
-        "icon": "monitor",
+        "icon": "book-open",
         "groups": [
           {
-            "group": "August 1 Guide Path",
+            "group": "Getting Started",
             "pages": [
               "console/index",
               "console/getting-started",
@@ -75,12 +81,12 @@
     "dark": "/logo/dark.svg"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ]
+    "links": [],
+    "primary": {
+      "type": "button",
+      "label": "Console",
+      "href": "https://id.apologist.com"
+    }
   },
   "contextual": {
     "options": [
