@@ -1,0 +1,58 @@
+<svg width="906" height="395" viewBox="0 0 906 395" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Apologist AI Console architecture overview</title>
+  <desc id="desc">Console is the control plane for two paths. It configures the Agent, which runs at its own URL and exposes an Agent API that your product calls with API keys. It also curates Sources and Collections such as web pages, video, podcasts, books, and documents, which are indexed so the Agent can ground and cite its answers in them.</desc>
+
+  <defs>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7137FF" />
+    </marker>
+    <marker id="arrow-light-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9CA3AF" />
+    </marker>
+  </defs>
+
+  <!-- Console (spans both paths) -->
+  <rect x="16" y="45" width="190" height="330" rx="14" fill="#F5F1FF" stroke="#7137FF" stroke-width="1.5"/>
+  <text x="111" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="600" fill="#1F2937">Console</text>
+  <text x="111" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#4B5563">control plane</text>
+
+  <!-- Agent -->
+  <rect x="306" y="45" width="245" height="125" rx="14" fill="#F5F1FF" stroke="#7137FF" stroke-width="1.5"/>
+  <text x="428" y="93" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="600" fill="#1F2937">Agent</text>
+  <text x="428" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#4B5563">runs at its own URL</text>
+  <text x="428" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#6B7280" font-style="italic">yourministry.apologist.bot</text>
+
+  <!-- Agent API -->
+  <rect x="631" y="45" width="255" height="125" rx="14" fill="#F5F1FF" stroke="#7137FF" stroke-width="1.5"/>
+  <text x="758" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="600" fill="#1F2937">Agent API</text>
+  <text x="758" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#4B5563">chat, search, evaluations</text>
+
+  <!-- Sources & Collections -->
+  <rect x="306" y="250" width="245" height="125" rx="14" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.25"/>
+  <text x="428" y="290" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#1F2937">Sources &amp; Collections</text>
+  <text x="428" y="316" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#4B5563">web pages, video, podcasts,</text>
+  <text x="428" y="338" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#4B5563">books, documents</text>
+
+  <!-- Your product -->
+  <rect x="661" y="250" width="195" height="125" rx="14" fill="none" stroke="#9CA3AF" stroke-width="1.25" stroke-dasharray="5 4"/>
+  <text x="758" y="319" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#4B5563">Your product</text>
+
+  <!-- Console branches -->
+  <line x1="206" y1="107" x2="299" y2="107" stroke="#7137FF" stroke-width="1.5" marker-end="url(#arrow-light)"/>
+  <text x="252" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#4B5563">configures</text>
+
+  <line x1="206" y1="312" x2="299" y2="312" stroke="#7137FF" stroke-width="1.5" marker-end="url(#arrow-light)"/>
+  <text x="252" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#4B5563">curates</text>
+
+  <!-- Agent to Agent API -->
+  <line x1="551" y1="107" x2="624" y2="107" stroke="#7137FF" stroke-width="1.5" marker-end="url(#arrow-light)"/>
+  <text x="587" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#4B5563">exposes</text>
+
+  <!-- Sources ground the Agent -->
+  <line x1="428" y1="250" x2="428" y2="183" stroke="#9CA3AF" stroke-width="1.25" marker-end="url(#arrow-light-muted)"/>
+  <text x="442" y="216" font-family="system-ui, sans-serif" font-size="15" fill="#4B5563">grounds &amp; cites</text>
+
+  <!-- Agent API to your product -->
+  <line x1="758" y1="170" x2="758" y2="243" stroke="#9CA3AF" stroke-width="1.25" marker-end="url(#arrow-light-muted)"/>
+  <text x="772" y="210" font-family="system-ui, sans-serif" font-size="15" fill="#6B7280">API keys</text>
+</svg>
