@@ -19,24 +19,67 @@ Create an Agent and get it published to its own live URL, so it's ready for furt
 <Steps>
   <Step title="Log in to Console">
     Sign in to Apologist AI Console. You land on the Dashboard, with **Agents**, **Content**, and other sections available in the left-hand navigation.
+
+    <Frame>
+      <img className="block dark:hidden" src="/images/console/console-dashboard-light.png" alt="Apologist AI Console Dashboard after signing in, with Agents, Content, and Attribution sections in the left-hand navigation." />
+      <img className="hidden dark:block" src="/images/console/console-dashboard-dark.png" alt="Apologist AI Console Dashboard after signing in, with Agents, Content, and Attribution sections in the left-hand navigation." />
+    </Frame>
   </Step>
   <Step title="Open the Agents section">
-    Select **Agents** in the left-hand navigation, then choose **Create**.
+    Select **Agents** in the left-hand navigation, then choose **Create Agent**.
+
+    <Frame>
+      <img className="block dark:hidden" src="/images/console/agents-list-light.png" alt="The Agents list in Console with the Create Agent button in the top right." />
+      <img className="hidden dark:block" src="/images/console/agents-list-dark.png" alt="The Agents list in Console with the Create Agent button in the top right." />
+    </Frame>
   </Step>
   <Step title="Name the Agent">
     Enter a **Name** for the Agent. This identifies it throughout Console and can be changed later.
+
+    <Frame>
+      <img className="block dark:hidden" src="/images/console/agent-create-name-light.png" alt="The Create Agent form with the Name field filled in with Seeker." />
+      <img className="hidden dark:block" src="/images/console/agent-create-name-dark.png" alt="The Create Agent form with the Name field filled in with Seeker." />
+    </Frame>
   </Step>
   <Step title="Choose the Standard Domain">
-    Enter a subdomain and select a root domain to form the Agent's address, for example `yourministry.apologist.bot`. This becomes the Agent's live URL once it's created.
+    Under **Standard Domain**, type a subdomain in the left field and pick a root domain from the list on the right. Together they form the Agent's address, for example `yourministry.apologist.bot`. This becomes the Agent's live URL once it's created.
+
+    <Frame>
+      <img className="block dark:hidden" src="/images/console/agent-create-domain-light.png" alt="The Create Agent form with the Name set to Seeker and the Standard Domain reading seeker.apologist.test." />
+      <img className="hidden dark:block" src="/images/console/agent-create-domain-dark.png" alt="The Create Agent form with the Name set to Seeker and the Standard Domain reading seeker.apologist.test." />
+    </Frame>
+
+    <Note>
+      Confirm with the product owner whether the subdomain can be changed after the Agent is created, and whether a subdomain remains reserved if the Agent is later deleted. Document that behavior here once confirmed.
+    </Note>
   </Step>
   <Step title="Create the Agent">
-    Select **Create Agent**. Only the name and domain are required to create it. Once it exists, the rest of Console's configuration options unlock for that Agent.
+    Select **Create Agent**. As the form notes, only basic Agent information is required to create it. Once it exists, the rest of Console's configuration options unlock for that Agent.
+
+    Console opens the new Agent, where the **Summary** tab confirms its name and the Standard Domain it was published to.
+
+    <Frame>
+      <img className="block dark:hidden" src="/images/console/agent-created-summary-light.png" alt="The Seeker Agent Summary tab after creation, showing the Name, the Standard Domain seeker.apologist.test, and the Active toggle enabled." />
+      <img className="hidden dark:block" src="/images/console/agent-created-summary-dark.png" alt="The Seeker Agent Summary tab after creation, showing the Name, the Standard Domain seeker.apologist.test, and the Active toggle enabled." />
+    </Frame>
   </Step>
 </Steps>
 
 ## Expected result
 
-The Agent exists at its own URL (for example, `https://yourministry.apologist.bot`) and is ready for branding, language, instructions, and source configuration.
+The Agent is live at its own URL. Open the Standard Domain shown on the Summary tab (for example, `https://yourministry.apologist.bot`) to see it running.
+
+<Frame>
+  <img src="/images/console/agent-live-site.png" alt="The newly created Agent running at its own URL, showing the default Apologist branding, a language selector, a Bible translation selector, and an Ask a question here prompt box." />
+</Frame>
+
+At this point the Agent answers using the default configuration and branding. The guides that follow replace those defaults with your own.
+
+## Troubleshooting
+
+- **Subdomain is already taken.** Choose a different subdomain. Subdomains must be unique across all Agents on the platform.
+- **Root domain isn't available to select.** Some root domains may be limited by your team's plan. Confirm your subscription tier if the domain you expect doesn't appear in the list.
+- **Create Agent is disabled or missing.** You may not have permission to create Agents for your team. Confirm your role with a team administrator.
 
 ## Next step
 
